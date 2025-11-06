@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chat History</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap');
+  body {
+    margin: 0; padding: 2rem;
+    font-family: 'Merriweather', serif;
+    background: #f5f1e9;
+    color: #4a3c31;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-size: 2.8rem;
+    border-bottom: 4px solid #a28768;
+    padding-bottom: 0.4rem;
+  }
+  #historyContainer {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(138, 115, 82, 0.13);
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .chat-entry {
+    border-bottom: 1px solid #d1d5db;
+    padding: 12px 0;
+    position: relative;
+    padding-right: 70px;
+  }
+  .chat-entry:last-child {
+    border-bottom: none;
+  }
+  .question {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #7a6a58;
+    white-space: pre-wrap;
+  }
+  .answer {
+    margin-left: 10px;
+    display: block;
+    margin-bottom: 6px;
+    color: #4a3c31;
+    white-space: pre-wrap;
+  }
+  .timestamp {
+    font-size: 0.75rem;
+    color: #b7ad9f;
+  }
+  .copy-btn {
+    position: absolute;
+    right: 10px;
+    top: 12px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #a28768;
+    font-size: 1.1rem;
+    user-select: none;
+    transition: color 0.3s;
+  }
+  .copy-btn:hover,
+  .copy-btn:focus {
+    color: #6e5849;
+  }
+  #clearBtn {
+    display: block;
+    margin: 20px auto 0;
+    background: #a28768;
+    border: none;
+    color: white;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 0.8rem 2rem;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(168, 144, 79, 0.5);
+    transition: background-color 0.3s ease;
+  }
+  #clearBtn:hover {
+    background: #886f52;
+  }
+</style>
+</head>
+<body>
+  <h1>Your Chat History</h1>
+  <div id="historyContainer">Click "Load History" to show your past chats.</div>
+  <button id="loadBtn">Load History</button>
+  <button id="clearBtn" title="Clear chat history">Clear History</button>
+<script>
+  const historyContainer = document.getElementById('historyContainer');
+  const loadBtn = document.getElementById('loadBtn');
+  const clearBtn = document.getElementById('clearBtn');
+
+  // Render with copy buttons for questions and answers
+  function renderChatHistory(history) {
+    if (!history.length) {
+      historyContainer.innerHTML = "<div style='color:#999'>No chat history available.</div>";
+      return;
+    }
+    historyContainer.innerHTML = history.map((item, idx) => `
+      <div class="chat-entry">
+        <div>
+          <span class="question">Q: ${item.question}</span>
+          <button class="copy-btn" data-copy="${'Q: ' + item.question}" aria-label="Copy question">📋</button>
+        </div>
+        <div>
+          <span class="answer">A: ${item.answer}</span>
+          <button class="copy-btn" data-copy="${'A: ' + item.answer}" aria-label="Copy answer">📋</button>
+        </div>
+        <div class="timestamp">${item.timestamp}</div>
+      </div>
+    `).join('');
+    historyContainer.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const text = e.currentTarget.getAttribute('data-copy');
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = e.currentTarget.textContent;
+          e.currentTarget.textContent = 'Copied!';
+          setTimeout(() => e.currentTarget.textContent = orig, 1500);
+        }).catch(() => alert('Failed to copy'));
+      });
+    });
+  }
+
+  function loadChatHistory() {
+    fetch('/chat_history')
+      .then(res => res.json())
+      .then(data => renderChatHistory(data))
+      .catch(() => {
+        historyContainer.innerHTML = "<div style='color:#999'>Failed to load chat history.</div>";
+      });
+  }
+
+  async function clearChatHistory() {
+    if (!confirm('Are you sure you want to clear all your chat history?')) return;
+    // Assuming backend /clear_chat_history endpoint exists to delete user's history
+    try {
+      const res = await fetch('/clear_chat_history', { method: 'POST' });
+      if (res.ok) {
+        historyContainer.innerHTML = "<div style='color:#999'>Chat history cleared.</div>";
+      } else {
+        alert('Failed to clear chat history.');
+      }
+    } catch {
+      alert('Failed to clear chat history.');
+    }
+  }
+
+  loadBtn.addEventListener('click', loadChatHistory);
+  clearBtn.addEventListener('click', clearChatHistory);
+</script>
+</body>
+</html>

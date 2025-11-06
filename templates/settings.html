@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Settings - Adhi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap');
+
+  body {
+    margin: 0;
+    padding: 2rem;
+    font-family: 'Merriweather', serif;
+    background: #f5f1e9;
+    color: #4a3c31;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+  }
+
+  .settings-container {
+    background: #fff;
+    padding: 3rem 3rem 4rem 3rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(138, 115, 82, 0.18);
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+  }
+
+  h2 {
+    font-weight: 700;
+    font-size: 3rem;
+    letter-spacing: 1.5px;
+    color: #6e5849;
+    margin-bottom: 1.5rem;
+    border-bottom: 4px solid #a28768;
+    padding-bottom: 0.4rem;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: #5c5045;
+    text-align: left;
+  }
+
+  input[type="text"], input[type="email"], input[type="password"] {
+    padding: 1rem 1.2rem;
+    font-size: 1.15rem;
+    border-radius: 12px;
+    border: 2px solid #c2b8ac;
+    outline: none;
+    font-family: 'Merriweather', serif;
+    color: #5c5045;
+    transition: border-color 0.3s ease;
+  }
+
+  input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus {
+    border-color: #a28768;
+    background: #fffaf0;
+  }
+
+  button {
+    background-color: #a28768;
+    border: none;
+    color: white;
+    font-weight: 700;
+    font-size: 1.3rem;
+    padding: 1rem;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(168, 144, 79, 0.55);
+    transition: background-color 0.4s ease;
+  }
+
+  button:hover {
+    background-color: #7f5e20;
+    box-shadow: 0 14px 42px rgba(127, 94, 32, 0.75);
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .settings-container {
+      padding: 2rem 1.5rem 3rem 1.5rem;
+    }
+    h2 {
+      font-size: 2.2rem;
+    }
+    input[type="text"], input[type="email"], input[type="password"], button {
+      font-size: 1rem;
+      padding: 0.85rem 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="settings-container" role="main" aria-label="User settings form">
+    <h2>Account Settings</h2>
+    <form method="POST" action="/settings">
+      <label for="username">Username</label>
+      <input type="text" name="username" id="username" placeholder="Your username" required />
+
+      <label for="email">Email Address</label>
+      <input type="email" name="email" id="email" placeholder="Your email" required />
+
+      <label for="current_password">Current Password</label>
+      <input type="password" name="current_password" id="current_password" placeholder="Current password" required />
+
+      <label for="new_password">New Password</label>
+      <input type="password" name="new_password" id="new_password" placeholder="New password" />
+
+      <label for="confirm_password">Confirm New Password</label>
+      <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirm new password" />
+
+      <button type="submit">Save Changes</button>
+    </form>
+  </main>
+</body>
+</html>

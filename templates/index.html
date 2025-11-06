@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Welcome to Adhi AI Assistant</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap');
+
+  body {
+    margin: 0;
+    padding: 2.5rem;
+    height: 100vh;
+    background: 
+      radial-gradient(circle at top left, #f0e6d2 0%, transparent 70%), 
+      radial-gradient(circle at bottom right, #b7995a 0%, #886f52 80%);
+    font-family: 'Merriweather', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #4a3c31;
+    user-select: none;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-weight: 700;
+    font-size: 4.4rem;
+    color: #5a4a31;
+    margin-bottom: 0.4rem;
+    letter-spacing: 4px;
+    border-bottom: 6px solid #b89969;
+    padding-bottom: 0.4rem;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 6px;
+    animation: fadeSlideIn 1.5s ease forwards;
+    opacity: 0;
+  }
+
+  p {
+    font-size: 1.45rem;
+    color: #cfc7ba;
+    margin-top: 0;
+    margin-bottom: 3.5rem;
+    font-style: italic;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.55;
+    user-select: text;
+    animation: fadeSlideIn 1.8s ease forwards;
+    opacity: 0;
+  }
+
+  a.button {
+    background: linear-gradient(45deg, #b89969, #a07c48);
+    color: white;
+    font-weight: 700;
+    font-size: 1.35rem;
+    padding: 1.3rem 4rem;
+    text-decoration: none;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(168, 144, 79, 0.55);
+    transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.2s ease;
+    font-family: 'Merriweather', serif;
+    display: inline-block;
+    cursor: pointer;
+    user-select: none;
+    animation: buttonPop 2s ease forwards;
+    opacity: 0;
+  }
+
+  a.button:hover {
+    background: linear-gradient(45deg, #a07c48, #7f5e20);
+    box-shadow: 0 14px 42px rgba(127, 94, 32, 0.75);
+    transform: translateY(-5px) scale(1.05);
+  }
+
+  a.button:active {
+    transform: translateY(2px) scale(0.98);
+  }
+
+  @keyframes fadeSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes buttonPop {
+    0% {opacity: 0; transform: translateY(30px) scale(0.8);}
+    100% {opacity: 1; transform: translateY(0) scale(1);}
+  }
+
+  @media (max-width: 480px) {
+    body {
+      padding: 1.5rem;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      border-bottom-width: 4px;
+      padding-bottom: 0.25rem;
+    }
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+      max-width: 90%;
+      line-height: 1.4;
+    }
+    a.button {
+      font-size: 1.1rem;
+      padding: 1rem 3rem;
+      border-radius: 12px;
+    }
+  }
+</style>
+</head>
+<body>
+  <h1>Adhi</h1>
+  <p>Your personal AI assistant ready to help you with any question or task.</p>
+  <a href="{{ url_for('login') }}" class="button" role="button" aria-label="Go to AI assistant interface">
+    Get Started
+  </a>
+</body>
+</html>

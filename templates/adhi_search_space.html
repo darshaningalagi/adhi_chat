@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adhi - AI Assistant</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap');
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #f5f1e9;
+      font-family: 'Merriweather', serif;
+      color: #4a3c31;
+      display: flex;
+      height: 100vh;
+      user-select: none;
+      overflow: hidden;
+    }
+    .sidebar {
+      width: 240px;
+      background-color: #f3f4f6;
+      height: 100vh;
+      padding: 16px 12px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-right: 1px solid #d1d5db;
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      min-height: 0;
+      overflow-y: auto;
+      box-shadow: 2px 0 8px rgba(138,115,82,0.03);
+      transition: box-shadow 0.3s;
+    }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .profile img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #9ca3af;
+      object-fit: cover;
+      border: 2px solid #d1c7b7;
+      box-shadow: 0 3px 12px #ded5c720;
+    }
+    .profile h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .profile a {
+      font-size: 12px;
+      color: #6b7280;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .profile a:hover {
+      text-decoration: underline;
+      color: #a28768;
+    }
+    .menu-section {
+      border-top: 1px solid #d1d5db;
+      padding-top: 12px;
+    }
+    ul.menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    ul.menu li {
+      margin-bottom: 8px;
+    }
+    ul.menu li a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #4b5563;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.2s, color 0.2s;
+      font-weight: 500;
+      outline: none;
+    }
+    ul.menu li a svg {
+      width: 18px;
+      height: 18px;
+      fill: #a28768;
+      flex-shrink: 0;
+      transition: fill 0.2s;
+    }
+    ul.menu li a:hover, ul.menu li a:focus {
+      background-color: #e5e7eb;
+      color: #6e5849;
+    }
+    ul.menu li a:hover svg, ul.menu li a:focus svg {
+      fill: #6e5849;
+    }
+    ul.menu li:last-child {
+      margin-bottom: 0;
+    }
+    .container {
+      margin: auto;
+      background: #fff;
+      padding: 3rem 3.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(138, 115, 82, 0.13);
+      max-width: 540px;
+      min-width: 320px;
+      flex: 1 0 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      border: 1px solid #d1c7b7;
+      min-height: 80vh;
+      position: relative;
+      justify-content: start;
+      overflow-y: auto;
+      animation: fadeInUp 1.2s both;
+    }
+    .container.splash {
+      animation: bounceIn 1.1s both;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: translateY(150px) scale(0.95);}
+      60% { opacity: 1; transform: translateY(-12px) scale(1.03);}
+      100% { opacity: 1; transform: translateY(0) scale(1);}
+    }
+    h1 {
+      font-weight: 700;
+      font-size: 3.2rem;
+      color: #6e5849;
+      margin: 0;
+      letter-spacing: 2px;
+      border-bottom: 3px solid #a28768;
+      padding-bottom: 0.3rem;
+      user-select: text;
+    }
+    p {
+      font-size: 1.15rem;
+      color: #7a6a58;
+      margin: 0 0 1.5rem 0;
+      font-style: italic;
+    }
+    
+    .chat-entry {
+      margin-bottom: 15px;
+      position: relative;
+      padding-right: 100px;
+    }
+    .question, .answer {
+      display: block;
+      white-space: pre-wrap;
+      padding-right: 30px;
+    }
+    .question {
+      font-weight: 600;
+      color: #7a6a58;
+      margin-bottom: 3px;
+    }
+    .answer {
+      color: #4a3c31;
+      margin-left: 10px;
+      margin-bottom: 3px;
+    }
+    .copy-btn {
+      position: absolute;
+      right: 0;
+      top: 0;
+      background: transparent;
+      border: none;
+      color: #a28768;
+      cursor: pointer;
+      font-size: 1rem;
+      user-select: none;
+      padding: 6px 8px;
+      border-radius: 4px;
+      transition: color 0.3s;
+    }
+    .copy-btn:hover,
+    .copy-btn:focus {
+      color: #6e5849;
+    }
+    .timestamp {
+      font-size: 0.8rem;
+      color: #b7ad9f;
+      margin-left: 10px;
+    }
+    form {
+      display: flex;
+      gap: 0;
+      width: 100%;
+      margin-bottom: 0.5rem;
+    }
+    input[type="text"] {
+      flex-grow: 1;
+      padding: 0.95rem 1.2rem;
+      font-size: 1.15rem;
+      border: 2px solid #c2b8ac;
+      border-right: none;
+      border-top-left-radius: 8px;
+      border-bottom-left-radius: 8px;
+      background: #faf6f0;
+      color: #5c5045;
+      outline: none;
+      transition: border-color 0.3s ease;
+      font-family: 'Merriweather', serif;
+    }
+    input[type="text"]:focus {
+      border-color: #a28768;
+      background: #fffaf0;
+    }
+    button[type="submit"] {
+      background: #a28768;
+      border: 2px solid #a28768;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 0 2.3rem;
+      border-top-right-radius: 8px;
+      border-bottom-right-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s, border-color 0.3s;
+      font-family: 'Merriweather', serif;
+      outline: none;
+    }
+    button[type="submit"]:hover, button[type="submit"]:focus {
+      background: #886f52;
+      border-color: #886f52;
+    }
+    .response {
+      background: #faf6f0;
+      border: 2px solid #c2b8ac;
+      border-radius: 8px;
+      max-height: 280px;
+      padding: 1rem 1.2rem;
+      font-size: 1.15rem;
+      color: #5c5045;
+      font-family: 'Merriweather', serif;
+      text-align: left;
+      white-space: pre-wrap;
+      overflow-y: auto;
+      margin-top: 0.5rem;
+      transition: box-shadow 0.2s;
+      box-shadow: 0 1px 8px 0 rgba(162, 135, 104, 0.07) inset;
+      min-height: 48px;
+    }
+    #copyBtn {
+      align-self: flex-end;
+      margin-top: 0.3rem;
+      background: #a28768;
+      border: 2px solid #a28768;
+      color: #fff;
+      font-family: 'Merriweather', serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.35rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.2s;
+      box-shadow: 0 2px 7px #bea58316;
+      outline: none;
+    }
+    #copyBtn:hover, #copyBtn:focus {
+      background: #886f52;
+      border-color: #886f52;
+      box-shadow: 0 0 0 3px #e4d1b7aa;
+    }
+    /* Responsive */
+    @media (max-width: 900px) {
+      .sidebar {
+        width: 56px;
+        padding: 14px 6px;
+        align-items: center;
+      }
+      .sidebar .profile h2, .sidebar .profile a {
+        display: none;
+      }
+      .sidebar .profile img {
+        width: 36px;
+        height: 36px;
+      }
+      .sidebar .menu-section, .sidebar .menu li a span {
+        display: none;
+      }
+      .sidebar .menu li a svg {
+        margin: auto;
+      }
+    }
+    @media (max-width: 700px) {
+      body {
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+      .sidebar {
+        flex-direction: row;
+        width: 100vw;
+        min-width: unset;
+        height: 62px;
+        border-right: none;
+        border-bottom: 1px solid #d1d5db;
+        box-shadow: none;
+        position: static;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 10px;
+      }
+      .container {
+        margin: 16px;
+        min-width: unset;
+        max-width: 94vw;
+        padding: 1.5rem 1rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.1rem .2rem;
+        max-width: 100vw;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      input[type="text"], button[type="submit"], #copyBtn {
+        font-size: 1rem;
+        padding: 0.6rem 0.7rem;
+      }
+      button[type="submit"] {
+        padding: 0 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Sidebar with navigation">
+    <div class="profile">
+      <img src="https://static.vecteezy.com/system/resources/previews/018/765/757/original/user-profile-icon-in-flat-style-member-avatar-illustration-on-isolated-background-human-permission-sign-business-concept-vector.jpg" alt="User Profile" />
+      <div>
+        <h2>{{ username }}</h2>
+        <a href="{{ url_for('profile') }}" tabindex="0" rel="noopener noreferrer">View profile</a>
+      </div>
+    </div>
+    <nav class="menu-section" aria-label="Main menu">
+      <ul class="menu">
+        <li><a href="{{ url_for('dashboard') }}" tabindex="0"><svg>...</svg><span>Dashboard</span></a></li>
+        <li><a href="{{ url_for('chat_history_page') }}" tabindex="0"><svg>...</svg><span>Chat History</span></a></li>
+        <li><a href="{{ url_for('subscribe') }}" tabindex="0"><svg>...</svg><span>Subscriptions</span></a></li>
+      </ul>
+    </nav>
+    <nav class="menu-section" aria-label="User menu">
+      <ul class="menu">
+        <li><a href="{{ url_for('settings')}}" tabindex="0"><svg>...</svg><span>Settings</span></a></li>
+        <li><a href="{{ url_for('logout') }}"><svg>...</svg><span>Logout</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="container splash" role="main" aria-label="AI assistant interface">
+    <h1>Adhi</h1>
+    <p>Your personal AI assistant.<br />Ask anything or say "Hi" to begin!</p>
+    
+    <form id="askForm" autocomplete="off" role="search">
+      <input type="text" id="questionInput" aria-label="Ask your AI assistant" placeholder="Type your question..." required />
+      <button type="submit" aria-label="Send question">Send</button>
+    </form>
+    <div class="response" id="responseArea" aria-live="polite"></div>
+    <button id="copyBtn" tabindex="0">Copy</button>
+  </div>
+  
+  <script>
+    function renderChatHistory(history) {
+      const historyEl = document.getElementById('chatHistory');
+      if (!history.length) {
+        historyEl.innerHTML = "<div style='color:#bbb'>No previous chats.</div>";
+        return;
+      }
+      historyEl.innerHTML = history.map((item) => `
+        <div class="chat-entry">
+          <div>
+            <span class="question">Q: ${item.question}</span>
+            <button class="copy-btn" data-copy="${'Q: ' + item.question}" title="Copy question">📋</button>
+          </div>
+          <div>
+            <span class="answer">A: ${item.answer}</span>
+            <button class="copy-btn" data-copy="${'A: ' + item.answer}" title="Copy answer">📋</button>
+          </div>
+          <div class="timestamp">${item.timestamp}</div>
+        </div>
+      `).join('');
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const textToCopy = e.currentTarget.getAttribute('data-copy');
+          if (!textToCopy) return;
+          navigator.clipboard.writeText(textToCopy).then(() => {
+            btn.textContent = 'Copied!';
+            setTimeout(() => btn.textContent = '📋', 2000);
+          }).catch(() => {
+            alert('Failed to copy');
+          });
+        });
+      });
+    }
+    function loadHistory() {
+      fetch('/chat_history')
+        .then(resp => resp.json())
+        .then(renderChatHistory)
+        .catch(() => {
+          const historyEl = document.getElementById('chatHistory');
+          historyEl.innerHTML = "<div style='color:#bbb'>Failed to load chat history.</div>";
+        });
+    }
+    window.onload = loadHistory;
+    const form = document.getElementById('askForm');
+    const questionInput = document.getElementById('questionInput');
+    const responseArea = document.getElementById('responseArea');
+    const copyBtn = document.getElementById('copyBtn');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const question = questionInput.value.trim();
+      if (!question) return;
+      responseArea.textContent = "Thinking...";
+      try {
+        const response = await fetch('/ask', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ question })
+        });
+        if (!response.ok) throw new Error(`Server error: ${response.status}`);
+        const data = await response.json();
+        responseArea.textContent = data.answer || "No answer received.";
+        loadHistory();
+      } catch (error) {
+        responseArea.textContent = "Error: " + error.message;
+      }
+      questionInput.value = '';
+      questionInput.focus();
+    });
+    copyBtn.addEventListener('click', () => {
+      const text = responseArea.textContent || responseArea.innerText;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => copyBtn.textContent = 'Copy', 2000);
+      }).catch(() => {
+        alert('Failed to copy');
+      });
+    });
+  </script>
+</body>
+</html>

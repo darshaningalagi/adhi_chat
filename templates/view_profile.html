@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>View Profile - Adhi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap');
+  body {
+    margin: 0;
+    padding: 2rem;
+    font-family: 'Merriweather', serif;
+    background-color: #f5f1e9;
+    color: #4a3c31;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+  }
+  .profile-container {
+    background: #fff;
+    padding: 3rem 3rem 4rem 3rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(138, 115, 82, 0.18);
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+  }
+  h2 {
+    font-weight: 700;
+    font-size: 3rem;
+    letter-spacing: 1.5px;
+    color: #6e5849;
+    margin-bottom: 1rem;
+    border-bottom: 4px solid #a28768;
+    padding-bottom: 0.4rem;
+  }
+  .profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: #d1c7b7;
+    margin: 1rem auto;
+    display: block;
+    box-shadow: 0 6px 18px rgba(168, 144, 79, 0.4);
+  }
+  .info {
+    font-size: 1.25rem;
+    margin: 1rem 0;
+    color: #5c5045;
+  }
+  .label {
+    font-weight: 600;
+    color: #7a6a58;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .logout-button {
+    margin-top: 2rem;
+    background-color: #a28768;
+    padding: 1rem 2.5rem;
+    font-weight: 700;
+    color: white;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(168, 144, 79, 0.55);
+    transition: background-color 0.4s ease;
+    font-family: 'Merriweather', serif;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .logout-button:hover {
+    background-color: #886f52;
+  }
+</style>
+</head>
+<body>
+  <div class="profile-container" role="main" aria-label="User Profile">
+    <h2>User Profile</h2>
+    <img class="profile-image" src="https://source.unsplash.com/150x150/?portrait" alt="User profile picture" />
+    <div class="info">
+      <span class="label">Username</span>
+      <span>{{ username }}</span>
+    </div>
+    <div class="info">
+      <span class="label">Email</span>
+      <span>{{ email }}</span>
+    </div>
+    <a href="{{ url_for('logout') }}" class="logout-button" role="button" aria-label="Logout from profile page">
+      Logout
+    </a>
+  </div>
+</body>
+</html>
